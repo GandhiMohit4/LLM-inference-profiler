@@ -1,0 +1,42 @@
+# THESE ARE PLACE HOLDER VALUES
+benchmark:
+  name: "llm-inference-benchmark"
+  endpoint: "http://localhost:8000"
+  model: "facebook/opt-125m"
+  api_key: "EMPTY"
+  concurrency:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 16
+
+  requests_per_concurrency: 20
+  timeout_seconds: 120
+  warmup_requests: 3
+
+  request:
+    max_tokens: 128
+    temperature: 0.0
+    stream: true
+
+prometheus:
+  url: "http://localhost:9090"
+  scrape_interval_seconds: 2
+
+gpu:
+  enabled: true
+  metrics:
+    - DCGM_FI_DEV_GPU_UTIL
+    - DCGM_FI_DEV_FB_USED
+    - DCGM_FI_DEV_FB_FREE
+
+cost:
+  gpu_hourly_rate: 0.75
+  currency: "USD"
+
+output:
+  directory: "reports"
+  formats:
+    - json
+    - markdown
