@@ -1,0 +1,7 @@
+slo:
+  max_ttft_p95_ms: 2000
+  max_itl_p95_ms: 200
+  min_output_tokens_per_second: 10
+  max_error_rate_percent: 1
+  max_request_latency_p95_ms: 10000
+  max_gpu_memory_utilization_percent: 95
